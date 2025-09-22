@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌻 Girasoles para Tefa 🌻</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(to top, #fff8dc, #ffe066, #ffdf00);
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      position: relative;
+      animation: fondo 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes fondo {
+      0% { background: linear-gradient(to top, #fff8dc, #ffe066, #ffdf00); }
+      100% { background: linear-gradient(to top, #fff8dc, #ffea80, #ffe066); }
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+      z-index: 100;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: #ffcc00;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+      animation: latido 1.5s infinite;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      color: #222;
+      animation: aparecer 3s ease-in-out forwards;
+    }
+
+    @keyframes latido {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Sol con rayos */
+    .sun {
+      position: absolute;
+      top: 40px;
+      right: 40px;
+      width: 100px;
+      height: 100px;
+      background: radial-gradient(circle, #ffeb3b 40%, #ffc107 70%);
+      border-radius: 50%;
+      box-shadow: 0 0 40px #ffeb3b;
+      animation: pulseSun 4s infinite alternate;
+    }
+
+    .sun::before {
+      content: "";
+      position: absolute;
+      top: -20px; left: -20px;
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      border: 8px dashed rgba(255, 235, 59, 0.8);
+      animation: spinRays 12s linear infinite;
+    }
+
+    @keyframes pulseSun {
+      from { transform: scale(1); }
+      to { transform: scale(1.1); }
+    }
+
+    @keyframes spinRays {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Girasoles */
+    .garden {
+      display: flex;
+      gap: 80px;
+      margin-top: 40px;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .sunflower {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      animation: sway 4s ease-in-out infinite;
+    }
+
+    .stem {
+      position: absolute;
+      bottom: -200px;
+      left: 50%;
+      width: 16px;
+      height: 200px;
+      background: linear-gradient(to bottom, #43a047, #2e7d32);
+      border-radius: 8px;
+      transform: translateX(-50%);
+      z-index: -1;
+    }
+
+    .petals {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 140px;
+      height: 140px;
+      transform: translate(-50%, -50%);
+      animation: spin 18s linear infinite;
+    }
+
+    .petal {
+      position: absolute;
+      width: 50px;
+      height: 90px;
+      background: radial-gradient(circle at 20% 20%, #fff176, #fbc02d);
+      border-radius: 50% 50% 50% 50%;
+      top: 25px;
+      left: 45px;
+      transform-origin: 20px 40px;
+      box-shadow: 0 0 12px rgba(255, 200, 0, 0.6);
+    }
+
+    /* 12 pétalos */
+    .petal:nth-child(1)  { transform: rotate(0deg); }
+    .petal:nth-child(2)  { transform: rotate(30deg); }
+    .petal:nth-child(3)  { transform: rotate(60deg); }
+    .petal:nth-child(4)  { transform: rotate(90deg); }
+    .petal:nth-child(5)  { transform: rotate(120deg); }
+    .petal:nth-child(6)  { transform: rotate(150deg); }
+    .petal:nth-child(7)  { transform: rotate(180deg); }
+    .petal:nth-child(8)  { transform: rotate(210deg); }
+    .petal:nth-child(9)  { transform: rotate(240deg); }
+    .petal:nth-child(10) { transform: rotate(270deg); }
+    .petal:nth-child(11) { transform: rotate(300deg); }
+    .petal:nth-child(12) { transform: rotate(330deg); }
+
+    .center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 70px;
+      height: 70px;
+      background: radial-gradient(circle, #6d4c41, #3e2723);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: inset 0 0 20px #0006;
+    }
+
+    @keyframes spin {
+      0% { transform: translate(-50%, -50%) rotate(0deg); }
+      100% { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(3deg); }
+    }
+
+    /* Mensaje */
+    .message {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 1.25rem;
+      color: #5d4037;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 18px 28px;
+      border-radius: 25px;
+      max-width: 600px;
+      animation: aparecer 4s ease-in-out forwards;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+
+    /* Brillos */
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: #fff;
+      border-radius: 50%;
+      animation: twinkle 3s infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; transform: scale(0.5); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🌻 Girasoles para Tefa 🌻</h1>
+    <h2>Una amiga brillante y divertida, de esas que iluminan hasta las clases 💛</h2>
+  </div>
+
+  <div class="sun"></div>
+
+  <!-- 3 girasoles -->
+  <div class="garden">
+    <div class="sunflower">
+      <div class="petals">
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+      </div>
+      <div class="center"></div>
+      <div class="stem"></div>
+    </div>
+
+    <div class="sunflower">
+      <div class="petals">
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+      </div>
+      <div class="center"></div>
+      <div class="stem"></div>
+    </div>
+
+    <div class="sunflower">
+      <div class="petals">
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+        <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+      </div>
+      <div class="center"></div>
+      <div class="stem"></div>
+    </div>
+  </div>
+
+  <div class="message">
+    🌼 Para ti, Estefany, una amiga que conocí en Valorant pero que terminó siendo mucho más que solo una amiga.
+    Siempre con esa risa que contagia y la buena vibra que hasta en la carrera compartimos.  
+    Eres como estos girasoles: auténtica, llena de luz y siempre mirando hacia lo positivo. 🌞  
+    <br><br>
+    Y bueno... para mi <b>carry “Reyna”</b> 💛🌻
+  </div>
+
+  <!-- Efectos brillantes -->
+  <script>
+    for (let i = 0; i < 50; i++) {
+      let s = document.createElement("div");
+      s.className = "sparkle";
+      s.style.top = Math.random() * window.innerHeight + "px";
+      s.style.left = Math.random() * window.innerWidth + "px";
+      s.style.width = s.style.height = (Math.random() * 5 + 3) + "px";
+      s.style.background = Math.random() > 0.5 ? "#fff" : "#ffee58";
+      s.style.animationDuration = (2 + Math.random() * 3) + "s";
+      document.body.appendChild(s);
+    }
+  </script>
+</body>
+</html>
